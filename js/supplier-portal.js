@@ -499,10 +499,22 @@ function renderPortalOrderTable(orders) {
   return `
     <table class="portal-table">
       <thead>
-        <tr><th>Order ID</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Total</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+        <tr><th>Order ID</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Total</th><th>Payment Released</th><th>Date</th><th>Status</th><th>Actions</th></tr>
       </thead>
       <tbody>
-        ${orders.map(o => `
+        ${orders.map(o => {
+          const ps = o.paymentSchedule || [];
+          const relPct = ps.filter(m => m.status === 'released').reduce((s, m) => s + m.pct, 0);
+          const relAmt = (o.total * relPct / 100).toFixed(2);
+          const payCell = ps.length ? `
+            <div style="display:flex;flex-direction:column;gap:0.3rem">
+              <div style="font-weight:700;color:${relPct===100?'#16a34a':'var(--primary)'}">$${parseFloat(relAmt).toLocaleString('en-US',{minimumFractionDigits:2})}</div>
+              <div style="display:flex;gap:2px">
+                ${ps.map(m => `<div title="${m.label} (${m.pct}%)" style="height:5px;flex:${m.pct};border-radius:2px;background:${m.status==='released'?'var(--primary)':'var(--border)'}"></div>`).join('')}
+              </div>
+              <div style="font-size:0.68rem;color:var(--muted-foreground)">${relPct}% · $${o.total.toLocaleString()} total</div>
+            </div>` : '—';
+          return `
           <tr>
             <td class="mono" style="font-size:0.8rem">${o.id}</td>
             <td>
@@ -512,17 +524,17 @@ function renderPortalOrderTable(orders) {
             <td>${o.productName}</td>
             <td>${o.qty.toLocaleString()}</td>
             <td style="font-weight:700">$${o.total.toLocaleString()}</td>
+            <td>${payCell}</td>
             <td style="font-size:0.8rem;color:var(--muted-foreground)">${o.placedAt}</td>
             <td><span class="order-status-badge ${o.status}">${o.status}</span></td>
             <td>
               <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
-                ${o.status === 'pending'   ? `<button class="btn btn-primary btn-sm"  onclick="confirmOrder('${o.id}')">Confirm</button><button class="btn btn-ghost btn-sm" style="color:var(--destructive)" onclick="rejectOrder('${o.id}')">Reject</button>` : ''}
+                ${o.status === 'pending'   ? `<button class="btn btn-primary btn-sm" onclick="confirmOrder('${o.id}')">Confirm</button><button class="btn btn-ghost btn-sm" style="color:var(--destructive)" onclick="rejectOrder('${o.id}')">Reject</button>` : ''}
                 ${o.status === 'confirmed' ? `<button class="btn btn-outline btn-sm" onclick="openAddTracking('${o.id}')">Add Tracking</button>` : ''}
                 ${o.status === 'shipped'   ? `<span style="color:var(--muted-foreground);font-size:0.8rem">${o.trackingNumber || '—'}</span>` : ''}
               </div>
             </td>
-          </tr>
-        `).join('')}
+          </tr>`; }).join('')}
       </tbody>
     </table>
   `;

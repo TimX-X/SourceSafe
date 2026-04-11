@@ -83,6 +83,9 @@ const PRODUCTS = [
   },
 ];
 
+// Payment schedule statuses: 'locked' | 'released' | 'awaiting_confirmation'
+// Milestones: production (30%), pre_shipping (40%), post_delivery (30%)
+// Trigger: production → status reaches 'processing'; pre_shipping → 'shipped'; post_delivery → buyer confirms delivery
 const MOCK_ORDERS = [
   {
     id: 'ORD-2026-0041',
@@ -100,6 +103,11 @@ const MOCK_ORDERS = [
       { status: 'processing', label: 'In Production',    date: '2026-04-05', done: true },
       { status: 'shipped',    label: 'Shipped',          date: '2026-04-09', done: true },
       { status: 'delivered',  label: 'Delivered',        date: '2026-04-18', done: false },
+    ],
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'released',  releasedAt: '2026-04-05', trigger: 'processing' },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'released',  releasedAt: '2026-04-09', trigger: 'shipped' },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'locked',    releasedAt: null,         trigger: 'buyer_confirm' },
     ],
   },
   {
@@ -119,6 +127,11 @@ const MOCK_ORDERS = [
       { status: 'shipped',    label: 'Shipped',          date: null,         done: false },
       { status: 'delivered',  label: 'Delivered',        date: null,         done: false },
     ],
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'released', releasedAt: '2026-04-07', trigger: 'processing' },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'locked',   releasedAt: null,         trigger: 'shipped' },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'locked',   releasedAt: null,         trigger: 'buyer_confirm' },
+    ],
   },
   {
     id: 'ORD-2026-0029',
@@ -137,6 +150,11 @@ const MOCK_ORDERS = [
       { status: 'shipped',    label: 'Shipped',          date: '2026-03-18', done: true },
       { status: 'delivered',  label: 'Delivered',        date: '2026-03-28', done: true },
     ],
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'released', releasedAt: '2026-03-13', trigger: 'processing' },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'released', releasedAt: '2026-03-18', trigger: 'shipped' },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'released', releasedAt: '2026-03-28', trigger: 'buyer_confirm' },
+    ],
   },
 ];
 
@@ -150,6 +168,11 @@ const MOCK_SUPPLIER_ORDERS = [
     status: 'shipped',
     placedAt: '2026-04-02',
     carrier: 'DHL Express', trackingNumber: '1234567890DE',
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'released', releasedAt: '2026-04-05' },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'released', releasedAt: '2026-04-09' },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'locked',   releasedAt: null },
+    ],
   },
   {
     id: 'ORD-2026-0042',
@@ -159,6 +182,11 @@ const MOCK_SUPPLIER_ORDERS = [
     status: 'pending',
     placedAt: '2026-04-08',
     carrier: null, trackingNumber: null,
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'locked', releasedAt: null },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'locked', releasedAt: null },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'locked', releasedAt: null },
+    ],
   },
   {
     id: 'ORD-2026-0039',
@@ -168,6 +196,11 @@ const MOCK_SUPPLIER_ORDERS = [
     status: 'confirmed',
     placedAt: '2026-04-04',
     carrier: null, trackingNumber: null,
+    paymentSchedule: [
+      { phase: 'production',    pct: 30, label: 'Production Start', status: 'locked', releasedAt: null },
+      { phase: 'pre_shipping',  pct: 40, label: 'Pre-Shipping',     status: 'locked', releasedAt: null },
+      { phase: 'post_delivery', pct: 30, label: 'After Delivery',   status: 'locked', releasedAt: null },
+    ],
   },
 ];
 

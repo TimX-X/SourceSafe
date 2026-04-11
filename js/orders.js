@@ -98,6 +98,8 @@ function renderOrderCards(orders) {
         </div>
       ` : ''}
 
+      ${o.paymentSchedule ? renderPaymentPanel(o) : ''}
+
       <div class="order-card-footer">
         <div class="order-ship-to">
           <span style="font-size:0.75rem;color:var(--muted-foreground)">SHIP TO</span>
@@ -110,6 +112,90 @@ function renderOrderCards(orders) {
       </div>
     </div>
   `).join('');
+}
+
+// ---- Delay Payment System ----
+
+function renderPaymentPanel(order) {
+  const schedule = order.paymentSchedule;
+  const total = order.total;
+  const releasedPct = schedule.filter(m => m.status === 'released').reduce((s, m) => s + m.pct, 0);
+  const releasedAmt = (total * releasedPct / 100).toFixed(2);
+  const inEscrowAmt = (total * (100 - releasedPct) / 100).toFixed(2);
+
+  // Determine if final milestone needs buyer action (status = shipped → show awaiting_confirmation on post_delivery)
+  const postDelivery = schedule.find(m => m.phase === 'post_delivery');
+  const needsConfirm = order.status === 'delivered' && postDelivery?.status === 'locked';
+
+  const statusIcon = { released: '✓', locked: '🔒', awaiting_confirmation: '⚡' };
+  const statusLabel = { released: 'Released', locked: 'Locked', awaiting_confirmation: 'Awaiting Confirm' };
+
+  const milestonesHtml = schedule.map((m, i) => {
+    const amt = (total * m.pct / 100).toFixed(2);
+    const effectiveStatus = (needsConfirm && m.phase === 'post_delivery') ? 'awaiting_confirmation' : m.status;
+    return `
+      <div class="payment-milestone ${effectiveStatus}">
+        <div class="milestone-label">${m.label}</div>
+        <div class="milestone-pct">${m.pct}%</div>
+        <div class="milestone-amount">$${parseFloat(amt).toLocaleString('en-US', {minimumFractionDigits:2})} ${order.currency}</div>
+        <div class="milestone-status-badge ${effectiveStatus}">
+          ${statusIcon[effectiveStatus]} ${statusLabel[effectiveStatus]}
+        </div>
+        ${m.releasedAt ? `<div class="milestone-date">${m.releasedAt}</div>` : ''}
+        ${i < schedule.length - 1 ? '<div class="milestone-connector"></div>' : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="payment-panel" id="payment-panel-${order.id}">
+      <div class="payment-panel-header">
+        <div class="payment-panel-title">🔐 Escrow Payment Schedule</div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+          <span style="font-size:0.75rem;color:var(--muted-foreground)">
+            Released: <strong style="color:#16a34a">$${parseFloat(releasedAmt).toLocaleString('en-US',{minimumFractionDigits:2})}</strong>
+          </span>
+          <span style="font-size:0.75rem;color:var(--muted-foreground)">
+            In Escrow: <strong style="color:var(--primary)">$${parseFloat(inEscrowAmt).toLocaleString('en-US',{minimumFractionDigits:2})}</strong>
+          </span>
+          <span class="payment-escrow-badge">${releasedPct}% Released</span>
+        </div>
+      </div>
+
+      <div class="payment-milestones">${milestonesHtml}</div>
+
+      <div class="payment-progress-bar">
+        <div class="progress-segment released-seg" style="width:${releasedPct}%"></div>
+        <div class="progress-segment locked-seg"   style="width:${100 - releasedPct}%"></div>
+      </div>
+
+      ${needsConfirm ? `
+        <button class="payment-confirm-btn" onclick="confirmDeliveryPayment('${order.id}')">
+          ✓ Confirm Delivery & Release Final 30%
+        </button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function confirmDeliveryPayment(orderId) {
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order || !order.paymentSchedule) return;
+
+  const milestone = order.paymentSchedule.find(m => m.phase === 'post_delivery');
+  if (!milestone || milestone.status === 'released') return;
+
+  milestone.status = 'released';
+  milestone.releasedAt = new Date().toISOString().slice(0, 10);
+
+  // Re-render just the payment panel to avoid full page flash
+  const panel = document.getElementById(`payment-panel-${orderId}`);
+  if (panel) {
+    const newPanel = document.createElement('div');
+    newPanel.innerHTML = renderPaymentPanel(order);
+    panel.replaceWith(newPanel.firstElementChild);
+  }
+
+  toast(`Final 30% ($${(order.total * 0.3).toLocaleString('en-US', {minimumFractionDigits:2})} ${order.currency}) released to supplier.`, 'success');
 }
 
 // ---- Review Modal ----

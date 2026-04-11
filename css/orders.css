@@ -163,8 +163,182 @@
 .review-star:hover,
 .review-star.active { color: #f59e0b; transform: scale(1.1); }
 
+/* ---- Payment Schedule Panel ---- */
+.payment-panel {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #fff9f5 0%, #fff0eb 100%);
+}
+
+.payment-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.payment-panel-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.payment-escrow-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+}
+
+.payment-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.payment-milestone {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  position: relative;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.payment-milestone.released {
+  border-color: #16a34a40;
+  background: #f0fdf4;
+}
+
+.payment-milestone.locked {
+  opacity: 0.75;
+}
+
+.payment-milestone.awaiting_confirmation {
+  border-color: var(--primary);
+  background: #fff7f5;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,126,95,0); }
+  50%       { box-shadow: 0 0 0 4px rgba(255,126,95,0.18); }
+}
+
+.milestone-pct {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--foreground);
+  line-height: 1;
+}
+
+.milestone-amount {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  font-family: var(--font-mono);
+}
+
+.milestone-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.milestone-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 99px;
+  width: fit-content;
+}
+.milestone-status-badge.released {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.milestone-status-badge.locked {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.milestone-status-badge.awaiting_confirmation {
+  background: #fff0eb;
+  color: var(--primary);
+}
+
+.milestone-date {
+  font-size: 0.65rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+}
+
+.milestone-connector {
+  position: absolute;
+  right: -0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.75rem;
+  height: 2px;
+  background: var(--border);
+  z-index: 1;
+}
+
+.payment-progress-bar {
+  margin-top: 1rem;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+  display: flex;
+}
+.payment-progress-bar .progress-segment {
+  height: 100%;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.progress-segment.released-seg  { background: var(--primary); }
+.progress-segment.locked-seg    { background: transparent; }
+
+.payment-confirm-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.65rem 1.25rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.payment-confirm-btn:hover  { opacity: 0.88; transform: translateY(-1px); }
+.payment-confirm-btn:active { transform: translateY(0); }
+
 @media (max-width: 640px) {
   .orders-layout { padding: 1rem; }
   .order-tracking-timeline { padding: 1rem; }
   .order-card-footer { flex-direction: column; align-items: flex-start; }
+  .payment-milestones { grid-template-columns: 1fr; }
+  .payment-panel { padding: 1rem; }
 }

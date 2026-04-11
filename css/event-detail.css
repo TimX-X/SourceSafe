@@ -1,0 +1,35 @@
+/* =========================================
+   event-detail.css: calendar event detail page
+   ========================================= */
+
+.event-detail-layout { max-width: 860px; margin: 0 auto; padding: 2rem; }
+.event-detail-banner {
+  border-radius: 1rem; padding: 3rem 2rem; margin-bottom: 2rem;
+  position: relative; overflow: hidden; color: white;
+}
+.event-detail-banner.critical  { background: linear-gradient(135deg,#e63946,#c1121f); }
+.event-detail-banner.high      { background: linear-gradient(135deg,#f97316,#ea580c); }
+.event-detail-banner.logistics { background: linear-gradient(135deg,#f97316,#c2410c); }
+.event-detail-banner.medium    { background: linear-gradient(135deg,#eab308,#a16207); }
+.event-detail-banner.low       { background: linear-gradient(135deg,#22c55e,#15803d); }
+.event-detail-banner.resumption{ background: linear-gradient(135deg,#22c55e,#166534); }
+.event-detail-banner.fair      { background: linear-gradient(135deg,#3b82f6,#1d4ed8); }
+.event-detail-banner.shopping  { background: linear-gradient(135deg,#8b5cf6,#6d28d9); }
+.event-detail-banner h1 { font-size: 2rem; margin-bottom: 0.5rem; color: white; letter-spacing: -0.03em; }
+.event-detail-banner p  { opacity: 0.85; font-size: 1rem; }
+.event-detail-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.event-detail-meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.event-detail-meta-item strong { color: var(--foreground); }
+.event-detail-section {
+  background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+  padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.event-detail-section h3 {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted-foreground); margin-bottom: 1rem; padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+.event-detail-section p { line-height: 1.7; color: var(--muted-foreground); font-size: 0.9rem; }
+.tips-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.tips-list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; color: var(--foreground); line-height: 1.5; }
+.tips-list li::before { content: '→'; color: var(--primary); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }

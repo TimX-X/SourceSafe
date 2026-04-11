@@ -1,0 +1,395 @@
+/* =========================================
+   supplier-portal.css: supplier portal layout, dashboard, products, analytics
+   ========================================= */
+
+.portal-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.portal-gate-icon { font-size: 3rem; }
+.portal-gate h2   { font-size: 1.75rem; font-weight: 800; }
+.portal-gate p    { color: var(--muted-foreground); max-width: 340px; }
+
+/* ---- Portal Layout ---- */
+.portal-layout {
+  display: flex;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.portal-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.portal-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.portal-company {
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.portal-role-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 2rem;
+  margin-top: 0.2rem;
+  display: inline-block;
+}
+.portal-role-badge.verified { background: #22c55e20; color: #22c55e; }
+.portal-role-badge.pending  { background: #f59e0b20; color: #f59e0b; }
+
+.portal-nav { display: flex; flex-direction: column; gap: 0.15rem; padding: 0 0.75rem; }
+
+.portal-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: background 0.15s, color 0.15s;
+}
+.portal-nav-item:hover { background: var(--muted); color: var(--foreground); }
+.portal-nav-item.active { background: var(--primary)15; color: var(--primary); font-weight: 700; }
+
+.portal-nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+.portal-main {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.portal-section {
+  padding: 2rem;
+  max-width: 1200px;
+}
+
+.portal-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.portal-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.portal-subtitle {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.2rem;
+}
+
+.portal-date {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+/* ---- KPI cards ---- */
+.portal-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kpi-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.kpi-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+  color: var(--foreground);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+/* ---- Two-column layout ---- */
+.portal-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ---- Cards ---- */
+.portal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.portal-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- Table ---- */
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.portal-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.portal-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.portal-table tr:last-child td { border-bottom: none; }
+.portal-table tr:hover td { background: var(--muted); }
+
+/* ---- Order status badges ---- */
+.order-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2rem;
+}
+.order-status-badge.pending    { background: #f59e0b20; color: #d97706; }
+.order-status-badge.confirmed  { background: #3b82f620; color: #2563eb; }
+.order-status-badge.processing { background: #8b5cf620; color: #7c3aed; }
+.order-status-badge.shipped    { background: var(--primary)20; color: var(--primary); }
+.order-status-badge.delivered  { background: #22c55e20; color: #16a34a; }
+.order-status-badge.rejected   { background: #ef444420; color: #dc2626; }
+
+/* ---- Quick actions ---- */
+.portal-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.portal-qa-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.portal-qa-btn:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(255,126,95,0.12); }
+.portal-qa-icon { font-size: 1.1rem; }
+
+/* ---- Product grid ---- */
+.portal-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.portal-product-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.portal-product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.portal-product-card.paused { opacity: 0.6; }
+
+.portal-product-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.portal-product-body {
+  padding: 1rem;
+}
+
+.portal-product-sku {
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  margin-bottom: 0.25rem;
+}
+
+.portal-product-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.portal-product-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+}
+.portal-product-meta strong { color: var(--foreground); }
+
+.portal-product-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.portal-product-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.portal-add-product-card {
+  background: var(--background);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s, color 0.2s;
+}
+.portal-add-product-card:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ---- Product form ---- */
+.product-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.pf-tier-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.pf-tier-row:last-child { border-bottom: none; }
+
+/* ---- Inventory stock indicators ---- */
+.inv-stock-val {
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+}
+.inv-stock-val.low { background: #ef444420; color: #dc2626; }
+.inv-stock-val.med { background: #f59e0b20; color: #d97706; }
+.inv-stock-val.ok  { background: #22c55e20; color: #16a34a; }
+
+@media (max-width: 1024px) {
+  .portal-kpis        { grid-template-columns: repeat(2, 1fr); }
+  .portal-two-col     { grid-template-columns: 1fr; }
+  .product-form-grid  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .portal-layout  { flex-direction: column; }
+  .portal-sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; }
+  .portal-brand   { display: none; }
+  .portal-nav     { flex-direction: row; padding: 0.5rem; }
+  .portal-nav-item{ font-size: 0.78rem; padding: 0.5rem; white-space: nowrap; }
+  .portal-kpis    { grid-template-columns: 1fr 1fr; }
+  .auth-field-row { grid-template-columns: 1fr; }
+}

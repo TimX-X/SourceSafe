@@ -1,0 +1,127 @@
+/* =========================================
+   SOURCESAFE — Brand Design System
+   base.css: fonts, CSS variables, reset, typography, layout
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Ubuntu+Mono:wght@400;700&display=swap');
+
+/* ---- CSS Variables ---- */
+:root {
+  --card: #ffffff;
+  --ring: #ff7e5f;
+  --input: #ffe0d6;
+  --muted: #fff0eb;
+  --accent: #feb47b;
+  --border: #ffe0d6;
+  --radius: 0.625rem;
+  --chart-1: #ff7e5f;
+  --chart-2: #feb47b;
+  --chart-3: #ffcaa7;
+  --chart-4: #ffad8f;
+  --chart-5: #ce6a57;
+  --popover: #ffffff;
+  --primary: #ff7e5f;
+  --sidebar: #fff0eb;
+  --font-mono: 'Ubuntu Mono', monospace;
+  --font-sans: 'Montserrat', sans-serif;
+  --secondary: #ffedea;
+  --background: #fff9f5;
+  --font-serif: 'Merriweather', serif;
+  --foreground: #3d3436;
+  --destructive: #e63946;
+  --shadow-blur: 12px;
+  --shadow-color: hsl(0 0% 0%);
+  --sidebar-ring: #ff7e5f;
+  --shadow-spread: -3px;
+  --shadow-opacity: 0.09;
+  --sidebar-accent: #feb47b;
+  --sidebar-border: #ffe0d6;
+  --card-foreground: #3d3436;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 6px;
+  --sidebar-primary: #ff7e5f;
+  --muted-foreground: #78716C;
+  --accent-foreground: #3d3436;
+  --popover-foreground: #3d3436;
+  --primary-foreground: #ffffff;
+  --sidebar-foreground: #3d3436;
+  --secondary-foreground: #b35340;
+  --destructive-foreground: #ffffff;
+  --sidebar-accent-foreground: #3d3436;
+  --sidebar-primary-foreground: #ffffff;
+  --nav-height: 64px;
+  --sidebar-width: 240px;
+}
+
+.dark {
+  --card: #392f35;
+  --ring: #ff7e5f;
+  --input: #463a41;
+  --muted: #392f35;
+  --accent: #feb47b;
+  --border: #463a41;
+  --radius: 0.625rem;
+  --popover: #392f35;
+  --primary: #ff7e5f;
+  --sidebar: #2a2024;
+  --secondary: #463a41;
+  --background: #2a2024;
+  --foreground: #f2e9e4;
+  --sidebar-ring: #ff7e5f;
+  --sidebar-accent: #feb47b;
+  --sidebar-border: #463a41;
+  --card-foreground: #f2e9e4;
+  --sidebar-primary: #ff7e5f;
+  --muted-foreground: #d7c6bc;
+  --accent-foreground: #2a2024;
+  --popover-foreground: #f2e9e4;
+  --primary-foreground: #ffffff;
+  --sidebar-foreground: #f2e9e4;
+  --secondary-foreground: #f2e9e4;
+  --destructive-foreground: #ffffff;
+  --sidebar-accent-foreground: #2a2024;
+  --sidebar-primary-foreground: #ffffff;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* ---- Typography ---- */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.serif { font-family: var(--font-serif); }
+.mono { font-family: var(--font-mono); }
+
+/* ---- Layout ---- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding-top: var(--nav-height);
+  min-width: 0;
+  transition: margin-left 0.3s;
+}
+
+.main-content.no-sidebar {
+  margin-left: 0;
+}

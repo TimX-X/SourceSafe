@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SourceSafe — Smart China Sourcing Platform</title>
+  <!-- Base & layout -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <!-- Shared UI components -->
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <!-- Page sections -->
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/suppliers.css" />
+  <link rel="stylesheet" href="css/detail.css" />
+  <link rel="stylesheet" href="css/comparator.css" />
+  <link rel="stylesheet" href="css/calendar.css" />
+  <link rel="stylesheet" href="css/calculators.css" />
+  <link rel="stylesheet" href="css/favorites.css" />
+  <link rel="stylesheet" href="css/event-detail.css" />
+  <link rel="stylesheet" href="css/testimonials.css" />
+  <!-- Marketplace -->
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/supplier-portal.css" />
+  <link rel="stylesheet" href="css/orders.css" />
+  <link rel="stylesheet" href="css/messaging.css" />
+  <!-- Responsive -->
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-logo" href="#" onclick="navigate('home');return false;">
+    <div class="logo-icon">🔍</div>
+    <div class="logo-text">Source<span>Safe</span></div>
+  </a>
+
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Main</span>
+    <button class="nav-item" data-view="home">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button class="nav-item" data-view="suppliers">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="navSuppliers">Suppliers</span>
+    </button>
+    <button class="nav-item" data-view="favorites">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span data-i18n="navFavorites">Favorites</span>
+      <span class="nav-badge" id="fav-badge" style="display:none"></span>
+    </button>
+
+    <div id="nav-buyer-section">
+      <span class="nav-section-label">Marketplace</span>
+      <button class="nav-item" data-view="orders">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        <span>My Orders</span>
+      </button>
+      <button class="nav-item" data-view="messages">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Messages</span>
+        <span class="nav-badge" id="msg-badge" style="display:none"></span>
+      </button>
+      <button class="nav-item" data-view="account">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>My Account</span>
+      </button>
+    </div>
+
+    <div id="nav-supplier-section" style="display:none">
+      <span class="nav-section-label">Supplier</span>
+      <button class="nav-item" data-view="supplier-portal">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Supplier Portal</span>
+      </button>
+      <button class="nav-item" data-view="messages">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Messages</span>
+        <span class="nav-badge" id="msg-badge-sup" style="display:none"></span>
+      </button>
+    </div>
+
+    <span class="nav-section-label" data-i18n="navSectionTools">Tools</span>
+    <button class="nav-item" data-view="comparator">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="3" width="7" height="18"/></svg>
+      <span data-i18n="navComparator">Comparator</span>
+      <span class="nav-badge" id="compare-badge" style="display:none"></span>
+    </button>
+    <button class="nav-item" data-view="calendar">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span data-i18n="navCalendar">Market Calendar</span>
+    </button>
+    <button class="nav-item" data-view="fee-calc">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span data-i18n="navFeeCalc">Fee Calculator</span>
+    </button>
+    <button class="nav-item" data-view="profit-calc">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span data-i18n="navProfitCalc">Profit Calculator</span>
+    </button>
+  </nav>
+
+  <div style="padding:0.75rem 1rem;border-top:1px solid var(--sidebar-border);" id="timezone-panel">
+    <div class="china-time" style="justify-content:center;margin-bottom:0.5rem">
+      <span class="flag">🇨🇳</span>
+      <span style="font-size:0.7rem;color:var(--muted-foreground)">Shanghai</span>
+      <span class="time-val">--:--:--</span>
+    </div>
+    <div id="extra-timezones"></div>
+    <button class="btn btn-ghost btn-sm" id="add-tz-btn" onclick="openTzPicker()" style="width:100%;justify-content:center;margin-top:0.4rem;font-size:0.75rem;gap:0.35rem;">
+      <span style="font-size:1rem;line-height:1">+</span> Add timezone
+    </button>
+  </div>
+</aside>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar" id="topbar">
+  <div class="topbar-left">
+    <span id="page-breadcrumb" style="font-weight:600;font-size:0.9rem;color:var(--muted-foreground)">Home</span>
+  </div>
+  <div class="topbar-right">
+    <div class="china-time">
+      <span class="flag">🇨🇳</span>
+      <span class="time-val">--:--:--</span>
+      <span style="font-size:0.7rem;opacity:0.7">CST</span>
+    </div>
+    <select id="lang-select" style="font-family:var(--font-sans);font-size:0.8rem;border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:0.3rem 0.5rem;border-radius:var(--radius);cursor:pointer;outline:none;">
+      <option value="en">🌐 EN</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="zh">🇨🇳 ZH</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="ru">🇷🇺 RU</option>
+    </select>
+    <div style="display:flex;gap:0.5rem;align-items:center;" id="topbar-auth-area">
+      <button class="btn btn-ghost btn-sm" id="btn-signin" onclick="openAuthModal('signin')" style="padding:0.35rem 0.85rem;font-size:0.78rem;">Sign In</button>
+      <button class="btn btn-primary btn-sm" id="btn-signup" onclick="openAuthModal('signup')" style="padding:0.35rem 0.85rem;font-size:0.78rem;">Sign Up</button>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode"></button>
+  </div>
+</div>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<div class="app-shell">
+  <div class="main-content" id="main-content">
+
+    <!-- ===== HOME / LANDING ===== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge" data-i18n="heroBadge">🇨🇳 B2B China Sourcing Intelligence</div>
+          <h1 data-i18n="heroTitle">Source <span class="highlight">Smarter</span><br/>from China</h1>
+          <p data-i18n="heroSubtitle">Find, compare, and analyze Chinese suppliers — with built-in tools for cost calculation, profitability analysis, and market timing. All in one platform.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="navigate('suppliers')" style="font-size:1rem;padding:0.8rem 2rem;" data-i18n="browseSuppliers">Browse Suppliers →</button>
+            <button class="btn btn-outline" onclick="navigate('calendar')" style="font-size:1rem;padding:0.8rem 2rem;" data-i18n="marketCalendar">Market Calendar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="section-header">
+          <h2 data-i18n="featuresTitle">Everything you need to source with confidence</h2>
+          <p data-i18n="featuresSubtitle">A complete toolkit for B2B buyers working with Chinese manufacturers and suppliers.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card" onclick="navigate('suppliers')">
+            <div class="feature-icon">🏭</div>
+            <h3 data-i18n="feat1Title">Supplier Database</h3>
+            <p data-i18n="feat1Desc">Search and filter thousands of verified Chinese suppliers by category, MOQ, rating, location, and export zones.</p>
+          </div>
+          <div class="feature-card" onclick="navigate('comparator')">
+            <div class="feature-icon">⊞</div>
+            <h3 data-i18n="feat2Title">Supplier Comparator</h3>
+            <p data-i18n="feat2Desc">Compare up to 4 suppliers side-by-side across all key criteria — pricing, MOQ, response time, and more.</p>
+          </div>
+          <div class="feature-card" onclick="navigate('calendar')">
+            <div class="feature-icon">📅</div>
+            <h3 data-i18n="feat3Title">Market Calendar</h3>
+            <p data-i18n="feat3Desc">Stay ahead of Chinese New Year, Golden Week, Canton Fair, and other events that impact your supply chain.</p>
+          </div>
+          <div class="feature-card" onclick="navigate('fee-calc')">
+            <div class="feature-icon">💸</div>
+            <h3 data-i18n="feat4Title">Fee Calculator</h3>
+            <p data-i18n="feat4Desc">Calculate total landed costs including freight, customs duty, VAT, insurance, and handling fees.</p>
+          </div>
+          <div class="feature-card" onclick="navigate('profit-calc')">
+            <div class="feature-icon">📈</div>
+            <h3 data-i18n="feat5Title">Profit Calculator</h3>
+            <p data-i18n="feat5Desc">Estimate your gross margin and ROI with instant profitability analysis and optimization suggestions.</p>
+          </div>
+          <div class="feature-card" onclick="navigate('favorites')">
+            <div class="feature-icon">♡</div>
+            <h3 data-i18n="feat6Title">Saved Suppliers</h3>
+            <p data-i18n="feat6Desc">Build and manage your shortlist of preferred suppliers for quick access and comparison.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 2rem;">
+        <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;">
+          <div>
+            <div style="font-size:2.25rem;font-weight:800;color:var(--primary);letter-spacing:-0.04em;font-family:var(--font-mono)">6+</div>
+            <div style="font-size:0.875rem;color:var(--muted-foreground);margin-top:0.25rem" data-i18n="statCategories">Supplier Categories</div>
+          </div>
+          <div>
+            <div style="font-size:2.25rem;font-weight:800;color:var(--primary);letter-spacing:-0.04em;font-family:var(--font-mono)">4.6★</div>
+            <div style="font-size:0.875rem;color:var(--muted-foreground);margin-top:0.25rem" data-i18n="statRating">Average Rating</div>
+          </div>
+          <div>
+            <div style="font-size:2.25rem;font-weight:800;color:var(--primary);letter-spacing:-0.04em;font-family:var(--font-mono)">60+</div>
+            <div style="font-size:0.875rem;color:var(--muted-foreground);margin-top:0.25rem" data-i18n="statCountries">Export Countries</div>
+          </div>
+          <div>
+            <div style="font-size:2.25rem;font-weight:800;color:var(--primary);letter-spacing:-0.04em;font-family:var(--font-mono)">&lt;3h</div>
+            <div style="font-size:0.875rem;color:var(--muted-foreground);margin-top:0.25rem" data-i18n="statResponse">Avg Response Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPLIERS ===== -->
+    <section class="view" id="view-suppliers">
+      <div class="suppliers-layout">
+        <aside class="filters-panel">
+          <div style="margin-bottom:1.5rem">
+            <h3 style="font-size:0.875rem;font-weight:700;margin-bottom:0.25rem" data-i18n="filtersTitle">Filters</h3>
+            <button class="btn btn-ghost btn-sm" data-i18n="filtersReset" onclick="state.filters={search:'',category:'All',moq:'All',zone:'All',minRating:0};document.getElementById('supplier-search').value='';renderSuppliers()">Reset all</button>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterCategory">Category</span>
+            <div class="filter-chips">
+              <div class="chip active" data-filter-cat="All">All</div>
+              <div class="chip" data-filter-cat="Electronics">Electronics</div>
+              <div class="chip" data-filter-cat="Apparel">Apparel</div>
+              <div class="chip" data-filter-cat="Home &amp; Garden">Home</div>
+              <div class="chip" data-filter-cat="Toys &amp; Games">Toys</div>
+              <div class="chip" data-filter-cat="Auto Parts">Auto</div>
+              <div class="chip" data-filter-cat="Beauty &amp; Health">Beauty</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterMoq">Min. Order Qty (MOQ)</span>
+            <div class="filter-chips">
+              <div class="chip active" data-filter-moq="All">All</div>
+              <div class="chip" data-filter-moq="< 100">&lt;100</div>
+              <div class="chip" data-filter-moq="100–200">100–200</div>
+              <div class="chip" data-filter-moq="200–500">200–500</div>
+              <div class="chip" data-filter-moq="> 500">&gt;500</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterZone">Export Zone</span>
+            <div class="filter-chips">
+              <div class="chip active" data-filter-zone="All">All</div>
+              <div class="chip" data-filter-zone="Europe">Europe</div>
+              <div class="chip" data-filter-zone="North America">N. America</div>
+              <div class="chip" data-filter-zone="Asia">Asia</div>
+              <div class="chip" data-filter-zone="Middle East">Middle East</div>
+              <div class="chip" data-filter-zone="Africa">Africa</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterRating">Min. Rating</span>
+            <select class="filter-input" id="filter-rating">
+              <option value="0">Any rating</option>
+              <option value="4">4+ stars</option>
+              <option value="4.5">4.5+ stars</option>
+              <option value="4.8">4.8+ stars</option>
+            </select>
+          </div>
+        </aside>
+
+        <div class="suppliers-main">
+          <div class="suppliers-toolbar">
+            <div class="search-bar">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="supplier-search" data-i18n-ph="searchPlaceholder" placeholder="Search by name, product, location…" />
+            </div>
+            <span class="results-count" id="suppliers-count">0 suppliers found</span>
+          </div>
+          <div class="suppliers-grid" id="suppliers-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPLIER DETAIL ===== -->
+    <section class="view" id="view-detail"></section>
+
+    <!-- ===== EVENT DETAIL ===== -->
+    <section class="view" id="view-event-detail"></section>
+
+    <!-- ===== COMPARATOR ===== -->
+    <section class="view" id="view-comparator">
+      <div id="comparator-content"></div>
+    </section>
+
+    <!-- ===== CALENDAR ===== -->
+    <section class="view" id="view-calendar">
+      <div id="calendar-content"></div>
+    </section>
+
+    <!-- ===== FEE CALCULATOR ===== -->
+    <section class="view" id="view-fee-calc">
+      <div class="calc-layout">
+        <div class="page-header" style="padding:0 0 2rem">
+          <h2 class="page-title" data-i18n="feeCalcTitle">Fee Calculator</h2>
+          <p class="page-subtitle" data-i18n="feeCalcSubtitle">Estimate your full landed cost from China</p>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="fcUnits">Number of Units</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="fcUnitsTooltip">Total units you plan to order in this shipment.</span></button></span></div>
+              <input class="form-input" type="number" id="fc-qty" value="500" min="1" placeholder="e.g. 500" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="fcWeight">Unit Weight (kg)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="fcWeightTooltip">Weight of a single unit. Used to calculate freight costs.</span></button></span></div>
+              <input class="form-input" type="number" id="fc-weight" value="0.5" step="0.1" min="0.01" placeholder="e.g. 0.5" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="fcUnitPrice">Unit Price (USD/FOB)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="fcUnitPriceTooltip">FOB (Free On Board) price quoted by supplier — excludes shipping from China.</span></button></span></div>
+              <input class="form-input" type="number" id="fc-unitprice" value="12" step="0.01" min="0" placeholder="e.g. 12.00" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="fcTransport">Transport Type</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="fcTransportTooltip">Sea is cheapest but slowest. Air is fast but costly. Express suits small, high-value orders.</span></button></span></div>
+              <select class="form-select" id="fc-transport">
+                <option value="sea">Sea Freight (FCL/LCL)</option>
+                <option value="air">Air Freight</option>
+                <option value="express">Express (DHL/FedEx)</option>
+                <option value="rail">China-Europe Rail</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="fcProduct">Product Type</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="fcProductTooltip">Determines the customs duty rate applied at import. Rates vary by HS code category.</span></button></span></div>
+              <select class="form-select" id="fc-product">
+                <option value="electronics">Electronics (5% duty)</option>
+                <option value="apparel">Apparel &amp; Textiles (12%)</option>
+                <option value="food">Food &amp; Beverages (8%)</option>
+                <option value="machinery">Machinery (3%)</option>
+                <option value="general">General Merchandise (6.5%)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="fc-calculate" data-i18n="fcCalculate" style="width:100%;justify-content:center;margin-top:0.5rem">Calculate Fees →</button>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result-header">
+              <span>💸</span>
+              <h3 data-i18n="fcResultTitle">Cost Breakdown</h3>
+            </div>
+            <div id="fc-result">
+              <div style="text-align:center;padding:3rem 1rem;color:var(--muted-foreground)">
+                <div style="font-size:2rem;margin-bottom:0.75rem">💸</div>
+                <span data-i18n="fcEmpty">Fill in the form and click Calculate to see your cost breakdown.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROFIT CALCULATOR ===== -->
+    <section class="view" id="view-profit-calc">
+      <div class="calc-layout">
+        <div class="page-header" style="padding:0 0 2rem">
+          <h2 class="page-title" data-i18n="profitCalcTitle">Profit Calculator</h2>
+          <p class="page-subtitle" data-i18n="profitCalcSubtitle">Analyze your margins and ROI before placing an order</p>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="pcLanded">Landed Cost per Unit (€)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="pcLandedTooltip">Total cost to get one unit to your warehouse — use the Fee Calculator output.</span></button></span></div>
+              <input class="form-input" type="number" id="pc-landed" value="18" step="0.01" min="0" placeholder="e.g. 18.00" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="pcSellPrice">Selling Price per Unit (€)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="pcSellPriceTooltip">The price your customer pays. Compare with landed cost to check viability.</span></button></span></div>
+              <input class="form-input" type="number" id="pc-sellprice" value="49" step="0.01" min="0" placeholder="e.g. 49.99" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="pcQty">Quantity to Sell</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="pcQtyTooltip">Expected number of units sold in the period you are analysing.</span></button></span></div>
+              <input class="form-input" type="number" id="pc-qty" value="500" min="1" placeholder="e.g. 500" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="pcOverhead">Fixed Overhead (€)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="pcOverheadTooltip">Recurring costs not tied to units sold — storage, software, salaries, etc.</span></button></span></div>
+              <input class="form-input" type="number" id="pc-overhead" value="500" min="0" placeholder="e.g. 500" />
+            </div>
+            <div class="form-group">
+              <div class="form-label-row"><label class="form-label" data-i18n="pcMarketing">Marketing Budget (% of revenue)</label><span class="tooltip-wrap"><button class="tooltip-btn" tabindex="-1">?<span class="tooltip-tip" data-i18n="pcMarketingTooltip">Typical range: 5–15% for e-commerce. This gets deducted from gross profit.</span></button></span></div>
+              <input class="form-input" type="number" id="pc-marketing" value="10" min="0" max="100" placeholder="e.g. 10" />
+            </div>
+            <button class="btn btn-primary" id="pc-calculate" data-i18n="pcCalculate" style="width:100%;justify-content:center;margin-top:0.5rem">Calculate Profit →</button>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result-header">
+              <span>📈</span>
+              <h3 data-i18n="pcResultTitle">Profitability Analysis</h3>
+            </div>
+            <div id="pc-result">
+              <div style="text-align:center;padding:3rem 1rem;color:var(--muted-foreground)">
+                <div style="font-size:2rem;margin-bottom:0.75rem">📈</div>
+                <span data-i18n="pcEmpty">Fill in the form and click Calculate to see your profitability analysis.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAVORITES ===== -->
+    <section class="view" id="view-favorites">
+      <div class="favorites-layout">
+        <div style="margin-bottom:1.5rem">
+          <h2 class="page-title" data-i18n="favTitle">Saved Suppliers</h2>
+          <p class="page-subtitle" data-i18n="favSubtitle">Your shortlist of favorite suppliers</p>
+        </div>
+        <div id="favorites-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPLIER PORTAL ===== -->
+    <section class="view" id="view-supplier-portal"></section>
+
+    <!-- ===== ORDERS ===== -->
+    <section class="view" id="view-orders"></section>
+
+    <!-- ===== MESSAGES ===== -->
+    <section class="view" id="view-messages"></section>
+
+    <!-- ===== ACCOUNT ===== -->
+    <section class="view" id="view-account">
+      <div class="orders-layout">
+        <div class="portal-section-header" style="margin-bottom:2rem">
+          <div>
+            <h2 class="portal-title">My Account</h2>
+            <p class="portal-subtitle" id="account-subtitle">Manage your profile and preferences</p>
+          </div>
+        </div>
+        <div id="account-content">
+          <div style="text-align:center;padding:4rem;color:var(--muted-foreground)">
+            <div style="font-size:2.5rem;margin-bottom:1rem">👤</div>
+            <h3 style="color:var(--foreground)">Sign in to view your account</h3>
+            <button class="btn btn-primary" style="margin-top:1rem" onclick="openAuthModal('signin')">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/marketplace-data.js"></script>
+<!-- Load order matters: state → i18n → navigation → ui → features → init -->
+<script src="js/state.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/suppliers.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/calculators.js"></script>
+<script src="js/supplier-portal.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/messaging.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Timezone picker modal -->
+<div class="modal-overlay" id="tz-modal" style="display:none" onclick="if(event.target===this)closeTzPicker()">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <h3 data-i18n="tzTitle">Add a Timezone</h3>
+      <button class="modal-close" onclick="closeTzPicker()">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:0.75rem;">
+      <select id="tz-select" class="form-select" style="width:100%">
+        <option value="America/New_York">🇺🇸 New York (EST/EDT)</option>
+        <option value="America/Los_Angeles">🇺🇸 Los Angeles (PST/PDT)</option>
+        <option value="America/Chicago">🇺🇸 Chicago (CST/CDT)</option>
+        <option value="Europe/London">🇬🇧 London (GMT/BST)</option>
+        <option value="Europe/Paris">🇫🇷 Paris (CET/CEST)</option>
+        <option value="Europe/Berlin">🇩🇪 Berlin (CET/CEST)</option>
+        <option value="Europe/Moscow">🇷🇺 Moscow (MSK)</option>
+        <option value="Asia/Dubai">🇦🇪 Dubai (GST)</option>
+        <option value="Asia/Tokyo">🇯🇵 Tokyo (JST)</option>
+        <option value="Asia/Singapore">🇸🇬 Singapore (SGT)</option>
+        <option value="Asia/Seoul">🇰🇷 Seoul (KST)</option>
+        <option value="Australia/Sydney">🇦🇺 Sydney (AEST)</option>
+        <option value="America/Sao_Paulo">🇧🇷 São Paulo (BRT)</option>
+      </select>
+      <button class="btn btn-primary" data-i18n="tzAdd" style="width:100%;justify-content:center" onclick="addTimezone()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal (full role-based auth) -->
+<div class="modal-overlay" id="auth-modal" style="display:none" onclick="if(event.target===this)closeAuthModal()">
+  <div class="modal" style="max-width:560px;width:90vw;padding:0;overflow:hidden">
+    <div style="display:flex;justify-content:flex-end;padding:0.75rem 0.75rem 0">
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    </div>
+    <div id="auth-modal-body" style="padding:0.5rem 2rem 2rem"></div>
+  </div>
+</div>
+
+<!-- Legacy signin-modal alias (for i18n compat) -->
+<div id="signin-modal" style="display:none"></div>
+
+<script>
+  // Fix badge visibility dynamically
+  const _favBadge = document.getElementById('fav-badge');
+  const _cmpBadge = document.getElementById('compare-badge');
+
+  const _origNavBadge = () => {
+    const favCount = state?.suppliers?.filter(s => s.isFavorite).length || 0;
+    if (_favBadge) { _favBadge.style.display = favCount ? '' : 'none'; _favBadge.textContent = favCount || ''; }
+    const cmpCount = state?.compareList?.length || 0;
+    if (_cmpBadge) { _cmpBadge.style.display = cmpCount ? '' : 'none'; _cmpBadge.textContent = cmpCount || ''; }
+  };
+
+  setInterval(_origNavBadge, 500);
+</script>
+</body>
+</html>

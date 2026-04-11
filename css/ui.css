@@ -1,0 +1,241 @@
+/* =========================================
+   ui.css: buttons, page headers, theme toggle, toast, scrollbar, tooltip
+   ========================================= */
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  text-decoration: none;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #ff9a7a);
+  color: white;
+  box-shadow: 0 4px 16px rgba(255,126,95,0.35);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 24px rgba(255,126,95,0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: rgba(255,126,95,0.06);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--muted);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.btn-icon {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  font-size: 1rem;
+}
+
+.btn-icon:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.btn-icon.danger:hover {
+  background: rgba(230,57,70,0.1);
+  color: var(--destructive);
+  border-color: rgba(230,57,70,0.3);
+}
+
+/* ---- Page Headers ---- */
+.page-header {
+  padding: 2rem 2rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+/* ---- Toggle / Theme ---- */
+.theme-toggle {
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 100px;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.dark .theme-toggle { background: var(--primary); }
+.dark .theme-toggle::after { transform: translateX(18px); }
+
+/* ---- Notification / Toast ---- */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  pointer-events: all;
+  animation: toastIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+.toast.success { border-left: 4px solid #22c55e; }
+.toast.error { border-left: 4px solid #e63946; }
+.toast.info { border-left: 4px solid var(--primary); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* ---- Tooltip ---- */
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.tooltip-btn {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted-foreground);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.6rem; font-weight: 700;
+  cursor: help;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 0.4rem;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s, color 0.15s;
+}
+.tooltip-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tooltip-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem; line-height: 1.5;
+  width: 220px;
+  pointer-events: none; opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 9000;
+  font-weight: 400;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  white-space: normal;
+}
+.tooltip-tip::after {
+  content: '';
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--foreground);
+}
+.tooltip-wrap:hover .tooltip-tip { opacity: 1; }
+.form-label-row { display: flex; align-items: center; margin-bottom: 0.5rem; }
+.form-label-row .form-label { margin-bottom: 0; }
+.breakdown-label-row { display: flex; align-items: center; gap: 0.25rem; }
+
+/* ---- Auth buttons (topbar) ---- */
+.auth-buttons { display: flex; gap: 0.5rem; align-items: center; }
+.btn-auth-signin {
+  padding: 0.4rem 0.9rem; font-size: 0.8rem; font-weight: 600;
+  border: 1.5px solid var(--border); background: transparent; color: var(--foreground);
+  border-radius: var(--radius); cursor: pointer; font-family: var(--font-sans);
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-auth-signin:hover { background: var(--muted); }
+.btn-auth-signup {
+  padding: 0.4rem 0.9rem; font-size: 0.8rem; font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), #ff9a7a); color: white;
+  border: none; border-radius: var(--radius); cursor: pointer;
+  font-family: var(--font-sans);
+  box-shadow: 0 2px 8px rgba(255,126,95,0.3);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.btn-auth-signup:hover { box-shadow: 0 4px 16px rgba(255,126,95,0.45); transform: translateY(-1px); }

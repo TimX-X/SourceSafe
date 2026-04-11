@@ -1,0 +1,19 @@
+/* =========================================
+   favorites.css: saved suppliers grid view
+   ========================================= */
+
+.favorites-layout {
+  padding: 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--muted-foreground);
+}
+
+.favorites-empty .empty-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+.favorites-empty h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--foreground); }
+.favorites-empty p { font-size: 0.9rem; }

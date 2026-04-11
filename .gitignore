@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Screenshots (dev artifacts)
+temporary screenshots/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Supabase local config (keep keys out of git)
+.supabase/
+supabase/.temp/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/
+.cache/
+
+# Workspace file (IDE-specific, not needed in repo)
+*.code-workspace

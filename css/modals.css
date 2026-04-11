@@ -1,0 +1,110 @@
+/* =========================================
+   modals.css: modal overlays, auth forms, timezone picker
+   ========================================= */
+
+/* ---- Modal Base ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.15s ease;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 1.25rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+  animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 { font-size: 1.1rem; font-weight: 700; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--muted-foreground); font-size: 1.25rem; line-height: 1; padding: 0.25rem; border-radius: var(--radius); transition: color 0.15s; }
+.modal-close:hover { color: var(--foreground); }
+.modal-body { padding: 1.5rem; }
+
+/* ---- Auth modal forms ---- */
+.auth-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 1.5rem; }
+.auth-tab {
+  padding: 0.6rem 1.25rem; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  color: var(--muted-foreground); background: none;
+  border-top: none; border-left: none; border-right: none;
+  font-family: var(--font-sans); transition: color 0.15s;
+}
+.auth-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.auth-form { display: flex; flex-direction: column; gap: 1rem; }
+.auth-divider { text-align: center; font-size: 0.75rem; color: var(--muted-foreground); position: relative; margin: 0.5rem 0; }
+.auth-divider::before, .auth-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
+.auth-divider::before { left: 0; }
+.auth-divider::after  { right: 0; }
+.auth-social { display: flex; gap: 0.5rem; }
+.btn-social {
+  flex: 1; padding: 0.6rem; border: 1.5px solid var(--border); background: var(--card);
+  border-radius: var(--radius); cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  color: var(--foreground); font-family: var(--font-sans);
+  transition: background 0.15s; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+}
+.btn-social:hover { background: var(--muted); }
+
+/* ---- Timezone bar (topbar) ---- */
+.tz-bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; overflow: hidden; }
+.tz-item {
+  display: flex; align-items: center; gap: 0.35rem;
+  background: var(--muted); border-radius: 100px; padding: 0.2rem 0.6rem;
+  font-size: 0.72rem; font-family: var(--font-mono); white-space: nowrap;
+}
+.tz-item .tz-remove {
+  background: none; border: none; color: var(--muted-foreground); cursor: pointer;
+  padding: 0; line-height: 1; font-size: 0.7rem; margin-left: 0.2rem;
+  opacity: 0; transition: opacity 0.15s;
+}
+.tz-item:hover .tz-remove { opacity: 1; }
+.tz-item .tz-time-val { font-weight: 700; color: var(--primary); }
+.tz-label { color: var(--muted-foreground); font-size: 0.65rem; }
+.tz-add-btn {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px dashed var(--muted-foreground); background: none; color: var(--muted-foreground);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; line-height: 1; flex-shrink: 0;
+  transition: border-color 0.15s, color 0.15s;
+}
+.tz-add-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tz-add-wrap { position: relative; }
+.tz-dropdown {
+  position: absolute; top: calc(100% + 6px); right: 0;
+  background: var(--popover); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 0.4rem; z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 180px; display: none;
+}
+.tz-dropdown.open { display: block; }
+.tz-dropdown-item {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.75rem;
+  border-radius: calc(var(--radius) - 2px); cursor: pointer; font-size: 0.825rem;
+  transition: background 0.1s; border: none; background: none; width: 100%;
+  text-align: left; color: var(--foreground); font-family: var(--font-sans);
+}
+.tz-dropdown-item:hover { background: var(--muted); }
+.tz-dropdown-item.selected { opacity: 0.4; pointer-events: none; }

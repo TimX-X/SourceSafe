@@ -1,0 +1,58 @@
+/* =========================================
+   topbar.css: fixed top navigation bar, china time, lang select
+   ========================================= */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--nav-height);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 100;
+  transition: left 0.3s, background 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.topbar.full-width {
+  left: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.china-time {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+}
+
+.china-time .flag { font-size: 1rem; }
+.china-time .time-val { font-weight: 700; color: var(--primary); }
+
+/* ---- Lang select ---- */
+#lang-select {
+  font-family: var(--font-sans); font-size: 0.8rem;
+  border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+  padding: 0.3rem 0.5rem; border-radius: var(--radius); cursor: pointer; outline: none;
+}

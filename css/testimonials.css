@@ -1,0 +1,24 @@
+/* =========================================
+   testimonials.css: buyer review cards on supplier detail page
+   ========================================= */
+
+.testimonials-section { background: var(--muted); border-top: 1px solid var(--border); padding: 3rem 2rem; }
+.testimonials-section h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+.testimonials-section .sub { font-size: 0.875rem; color: var(--muted-foreground); margin-bottom: 2rem; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem; max-width: 1100px; margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+  padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.testimonial-quote { font-family: var(--font-serif); font-size: 0.9rem; line-height: 1.7; color: var(--foreground); flex: 1; }
+.testimonial-quote::before { content: '\201C'; }
+.testimonial-quote::after  { content: '\201D'; }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.testimonial-name { font-weight: 700; font-size: 0.875rem; }
+.testimonial-role { font-size: 0.75rem; color: var(--muted-foreground); }
+.testimonial-stars { color: #f59e0b; font-size: 0.75rem; letter-spacing: -1px; }
